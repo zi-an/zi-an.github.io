@@ -43,12 +43,5 @@
       <guid>https://example.org/posts/study/dnsmasq/</guid>
       <description>提前准备 # cat dns.log | grep -v &amp;#34;miwifi&amp;#34; | grep &amp;#34;query\[A]&amp;#34; &amp;gt; dnstemp.log awk &amp;#39;{printf &amp;#34;2025 %s %s %s,%s,%s\n&amp;#34;, $1, $2, $3, $6, $8}&amp;#39; dnstemp.log &amp;gt; dns.csv cat dns.csv # 2025 Jun 22 00:43:39,update.googleapis.com,120.229.173.236 2025 Jun 22 00:43:41,api-access.pangolin-sdk-toutiao1.com,120.229.173.236 2025 Jun 22 00:43:48,ulogs.umeng.com,120.229.173.236 cat dns.sql # -- 使用数据库 USE dns_logs; -- 导入数据 LOAD DATA INFILE &amp;#39;/dns.csv&amp;#39; INTO TABLE dns_queries FIELDS TERMINATED BY &amp;#39;,&amp;#39; LINES TERMINATED BY &amp;#39;\n&amp;#39; (@log_time_str, domain_name, client_ip) SET log_time = STR_TO_DATE(@log_time_str, &amp;#39;%Y %b %d %H:%i:%s&amp;#39;); 执行sql # mysql -h 14.</description>
     </item>
-    <item>
-      <title>RuoYi-Vue</title>
-      <link>https://example.org/posts/study/ruoyi/</link>
-      <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
-      <guid>https://example.org/posts/study/ruoyi/</guid>
-      <description>| https://github.com/yangzongzhuan/RuoYi-Vue&#xA;编译部署v3.9.0版 # apt update apt install -y git libnginx-mod-http-image-filter maven npm openjdk-21-jdk-headless cd ~ git clone --branch=springboot3 https://gitee.com/y_project/RuoYi-Vue.git ruoyi-vue cd ruoyi-vue mvn package cp ruoyi-admin/target/ruoyi-admin.jar . cd ruoyi-ui npm install --registry=https://registry.npmmirror.com 参数优化 # 修改redis及密码 修改登录token有效期为10086分钟 修改mysql数据库及密码 除去druid监控的密码,空的也必须覆盖 直接进入druid的管理页面 修改了Token名称 cd ~/ruoyi-vue/ cp ~/ruoyi-vue/ruoyi-admin/src/main/resources/application* . sed -i &amp;#39;s|localhost|yun.mm|g&amp;#39; application.yml sed -i &amp;#39;s| password:| password: zian|g&amp;#39; application.yml sed -i &amp;#39;s|expireTime: 30|expireTime: 10086|g&amp;#39; application.yml sed -i &amp;#39;s|localhost|yun.mm|g&amp;#39; application-druid.yml sed -i &amp;#39;s|username: root|username: zian|g&amp;#39; application-druid.</description>
-    </item>
   </channel>
 </rss>
